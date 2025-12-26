@@ -1,0 +1,148 @@
+/* pages/donate/donate.wxss */
+.donate-container {
+    padding-bottom: 200rpx; /* 为固定底部按钮留出空间 */
+    background-color: #F8F8F8;
+    min-height: 100vh;
+}
+
+/* 顶部项目信息卡片 */
+.project-info-card {
+    padding: 30rpx;
+    background-color: #FFF;
+    margin-bottom: 20rpx;
+    border-bottom: 1px solid #eee;
+}
+.project-title {
+    font-size: 26rpx;
+    color: #999;
+    display: block;
+    margin-bottom: 10rpx;
+}
+.project-name {
+    font-size: 34rpx;
+    font-weight: bold;
+    color: #333;
+    display: block;
+    margin-bottom: 15rpx;
+}
+.project-goal text {
+    font-size: 24rpx;
+    color: #666;
+    margin-right: 30rpx;
+}
+
+/* 通用分区面板 */
+.section-panel {
+    background-color: #FFF;
+    margin-bottom: 20rpx;
+    padding: 30rpx;
+}
+.section-header {
+    font-size: 30rpx;
+    font-weight: 500;
+    color: #333;
+    display: block;
+    margin-bottom: 30rpx;
+}
+
+/* 金额选择网格 */
+.amount-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.amount-btn {
+    width: 30%; /* 保证一行三个 */
+    height: 90rpx;
+    line-height: 90rpx;
+    text-align: center;
+    border: 1px solid #DDD;
+    border-radius: 8rpx;
+    margin-bottom: 20rpx;
+    font-size: 30rpx;
+    color: #333;
+    transition: all 0.2s;
+}
+.amount-btn.selected {
+    border-color: #FF5A5F;
+    background-color: #FFF0F0;
+    color: #FF5A5F;
+    font-weight: bold;
+}
+
+/* 自定义金额输入区 */
+.custom-input-area {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20rpx 0;
+    border-top: 1px solid #EEE;
+    margin-top: 10rpx;
+}
+.custom-input-area text {
+    font-size: 30rpx;
+    color: #333;
+    margin-right: 20rpx;
+}
+.custom-input {
+    flex: 1;
+    text-align: right;
+    font-size: 30rpx;
+    height: 50rpx;
+}
+.input-placeholder {
+    color: #CCC;
+}
+
+/* 额外选项区 */
+.option-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15rpx 0;
+    font-size: 30rpx;
+    color: #333;
+}
+
+/* 底部固定按钮 */
+.fixed-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20rpx 30rpx;
+    background-color: #fff;
+    box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}
+.total-amount {
+    display: flex;
+    align-items: baseline;
+}
+.total-amount .label {
+    font-size: 28rpx;
+    color: #666;
+}
+.total-amount .value {
+    font-size: 44rpx;
+    color: #FF5A5F;
+    font-weight: bold;
+}
+.pay-btn {
+    width: 45%;
+    background-color: #FF5A5F;
+    color: #fff;
+    font-size: 32rpx;
+    font-weight: bold;
+    line-height: 90rpx;
+    height: 90rpx;
+    margin: 0;
+    padding: 0;
+}
+.pay-btn[disabled] {
+    background-color: #ccc;
+    color: #999;
+}

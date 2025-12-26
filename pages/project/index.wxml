@@ -1,0 +1,57 @@
+<scroll-view class="detail-container" scroll-y wx:if="{{projectDetail}}">
+
+<image class="project-header-img" src="{{projectDetail.imageUrl}}" mode="aspectFill"></image>
+
+<view class="info-card">
+    <text class="project-title">{{projectDetail.title}}</text>
+    <view class="progress-wrap">
+        <progress percent="{{projectDetail.progress}}" stroke-width="8" active color="#FF5A5F" />
+    </view>
+    
+    <view class="stats-grid">
+        <view class="stat-item">
+            <text class="stat-number">¥{{projectDetail.raised}}</text>
+            <text class="stat-label">已筹款</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+            <text class="stat-number">¥{{projectDetail.target}}</text>
+            <text class="stat-label">目标金额</text>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+            <text class="stat-number">{{projectDetail.participants}}</text>
+            <text class="stat-label">爱心人数</text>
+        </view>
+    </view>
+</view>
+
+<view class="content-section">
+    <text class="section-title">项目简介</text>
+    <text class="section-text">{{projectDetail.description}}</text>
+</view>
+
+<view class="content-section">
+    <text class="section-title">负责机构</text>
+    <view class="organization-info-simple">
+        <text class="org-name-simple">{{projectDetail.organization.name}}</text>
+    </view>
+</view>
+
+<view style="height: 150rpx;"></view>
+
+</scroll-view>
+
+<view class="footer-donate-bar-split">
+    <button 
+        class="donate-btn-monthly" 
+        bindtap="handleMonthlyDonate">
+        每月捐一点
+    </button>
+    
+    <button 
+        class="donate-btn-once" 
+        bindtap="handleOnceDonate">
+        捐一笔
+    </button>
+</view>

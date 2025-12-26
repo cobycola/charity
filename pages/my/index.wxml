@@ -1,0 +1,82 @@
+<view class="my-page-container">
+
+<view class="user-profile-card">
+    <image 
+        class="user-avatar" 
+        src="/images/my/default_avatar.png" 
+        mode="aspectFill"
+        bindtap="getUserInfo"
+    ></image>
+    
+    <view class="user-info-text">
+        <text class="user-name">{{userInfo.name || '微信用户'}}</text>
+        <text class="user-motto">用心点亮爱，让世界更美好</text>
+    </view>
+    
+    <view class="charity-stats">
+        <text class="stats-number">{{userInfo.goodDeedsCount || 0}}</text>
+        <text class="stats-label">累计做好事 (件)</text>
+    </view>
+</view>
+
+<view class="section-card-nav">
+    <view class="section-title">我的公益记录</view>
+    
+    <view class="nav-grid">
+        <view class="nav-item" bindtap="goToMyDonations">
+            <image class="nav-icon" src="/images/icon/myDonate.png"></image>
+            <text class="nav-text">我的捐款</text>
+        </view>
+        <view class="nav-item" bindtap="goToMyMonthly">
+            <image class="nav-icon" src="/images/icon/myMonth.png"></image>
+            <text class="nav-text">我的月捐</text>
+        </view>
+        <view class="nav-item" bindtap="goToMyServices">
+            <image class="nav-icon" src="/images/icon/myService.png"></image>
+            <text class="nav-text">我的服务</text>
+        </view>
+        <view class="nav-item" bindtap="goToMyCertificates">
+            <image class="nav-icon" src="/images/icon/myCert.png"></image>
+            <text class="nav-text">我的证书</text>
+        </view>
+    </view>
+</view>
+<view class="section-card-list">
+    <view class="section-title">我参与的项目进展</view>
+    
+    <block wx:if="{{participatedProjects.length > 0}}">
+        <view 
+            wx:for="{{participatedProjects}}" 
+            wx:key="id" 
+            class="project-progress-item"
+            bindtap="goToProjectDetail"
+            data-id="{{item.id}}" 
+        >
+            <image class="project-img" src="{{item.imageUrl}}" mode="aspectFill"></image> 
+            
+            <view class="project-text-content">
+                <view class="project-info">
+                    <text class="project-title">{{item.title}}</text>
+                    <text class="project-status">{{item.status}}</text>
+                </view>
+                
+                <view class="progress-bar-wrap">
+                    <progress 
+                        percent="{{item.progress}}" 
+                        stroke-width="4" 
+                        active 
+                        color="{{item.color || '#ff5d5d'}}" 
+                    />
+                </view>
+                
+                <text class="progress-detail">您已参与，项目进度：{{item.progress}}%</text>
+            </view>
+        </view>
+    </block>
+
+    <view wx:else class="empty-hint">
+        <text>您暂未参与任何项目。</text>
+    </view>
+</view>
+
+</view>

@@ -1,0 +1,140 @@
+/* /pages/project/index.wxss */
+
+/* --- 容器和基础布局 --- */
+.detail-container {
+    height: 100vh;
+    padding-bottom: 120rpx; /* 为底部按钮留出空间 */
+    background-color: #f7f7f7;
+}
+
+.project-header-img {
+    width: 100%;
+    height: 450rpx;
+}
+
+/* --- 基础信息卡片 --- */
+.info-card {
+    background-color: white;
+    margin: -50rpx 30rpx 20rpx;
+    padding: 40rpx 30rpx;
+    border-radius: 16rpx;
+    position: relative;
+    box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.project-title {
+    font-size: 38rpx;
+    font-weight: bold;
+    color: #333;
+    display: block;
+    margin-bottom: 25rpx;
+}
+
+.progress-wrap {
+    margin-bottom: 30rpx;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 20rpx;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 36rpx;
+    font-weight: bold;
+    color: #FF5A5F; /* 突出强调色 */
+}
+
+.stat-label {
+    font-size: 24rpx;
+    color: #999;
+    margin-top: 5rpx;
+}
+
+.stat-divider {
+    width: 1rpx;
+    height: 60rpx;
+    background-color: #eee;
+}
+
+/* --- 内容区块 --- */
+.content-section {
+    background-color: white;
+    margin: 20rpx 30rpx;
+    padding: 30rpx;
+    border-radius: 16rpx;
+    box-shadow: 0 2rpx 5rpx rgba(0, 0, 0, 0.03);
+}
+
+.section-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333;
+    display: block;
+    margin-bottom: 20rpx;
+}
+
+.section-text {
+    font-size: 28rpx;
+    line-height: 1.6;
+    color: #666;
+    display: block;
+}
+
+/* 负责机构样式 (简化版) */
+.organization-info-simple {
+    padding: 10rpx 0;
+}
+
+.org-name-simple {
+    font-size: 30rpx;
+    font-weight: 500;
+    color: #333;
+}
+
+.footer-donate-bar-split {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120rpx;
+    background-color: white;
+    border-top: 1rpx solid #eee;
+    padding: 15rpx 30rpx;
+    box-sizing: border-box;
+    display: flex; /* 启用 Flex 布局 */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.donate-btn-monthly {
+    flex: 1; /* 占据空间 */
+    height: 90rpx;
+    line-height: 60rpx;
+    margin-right: 20rpx; /* 留出间距 */
+    background-color: #F0F0F0; /* 浅灰色背景 */
+    color: #666;
+    font-size: 30rpx;
+    border-radius: 45rpx;
+    border: none; 
+}
+
+.donate-btn-once {
+    flex: 1; /* 占据更多空间 (如 2:1 比例) */
+    height: 90rpx;
+    line-height: 60rpx;
+    background-color: #FF5A5F; 
+    color: white;
+    font-size: 34rpx;
+    border-radius: 45rpx;
+    box-shadow: 0 5rpx 15rpx rgba(255, 90, 95, 0.4);
+    border: none;
+}

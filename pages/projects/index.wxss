@@ -1,0 +1,122 @@
+/* pages/project/index/index.wxss */
+.project-page-container {
+    background-color: #F8F8F8;
+    min-height: 100vh;
+    padding-bottom: 20rpx;
+}
+.search-area {
+    padding: 20rpx 30rpx;
+    background-color: #fff; /* 顶部背景 */
+}
+.search-input-box {
+    display: flex;
+    align-items: center;
+    height: 70rpx;
+    background-color: #F0F0F0;
+    border-radius: 35rpx;
+    padding: 0 20rpx;
+}
+.search-icon {
+    width: 36rpx;
+    height: 36rpx;
+    margin-right: 15rpx;
+}
+.search-placeholder {
+    font-size: 28rpx;
+    color: #999;
+}
+
+.category-scroll-view {
+    white-space: nowrap; /* 确保项目不换行 */
+    padding: 20rpx 30rpx 10rpx;
+    background-color: #fff;
+    border-bottom: 1px solid #EEE;
+}
+.category-item {
+    display: inline-block; /* 确保项目可以横向排列 */
+    padding: 10rpx 25rpx;
+    margin-right: 20rpx;
+    font-size: 28rpx;
+    color: #666;
+    border-radius: 30rpx;
+    transition: all 0.2s;
+}
+.category-item.active {
+    background-color: #FF5A5F;
+    color: #fff;
+    font-weight: bold;
+}
+
+.project-list-area {
+    padding: 20rpx 30rpx 0;
+}
+.projects-row-card {
+    display: flex; 
+    padding: 30rpx 0;
+    
+    border-bottom: 1rpx solid #eeeeee; 
+    
+    align-items: flex-start; 
+}
+/* 左侧：图片 */
+.project-img {
+    margin-left: 15rpx;
+    width: 200rpx; /* 固定图片宽度 */
+    height: 150rpx; /* 固定图片高度 */
+    flex-shrink: 0; /* 阻止图片被压缩 */
+    border-radius: 12rpx;
+}
+
+/* 右侧：简介区 */
+.project-info {
+    flex: 1; /* 占据剩余所有空间 */
+    padding: 20rpx;
+    display: flex;
+    flex-direction: column; /* 简介内容竖向堆叠 */
+    justify-content: space-between; /* 确保底部进度条贴底 */
+}
+
+/* 标题 */
+.project-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    margin-left: 15rpx;
+    color: #333;
+    /* 限制两行 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-bottom: 8rpx;
+}
+
+/* 描述 */
+.project-desc {
+    font-size: 24rpx;
+    margin-left: 15rpx;
+    color: #666;
+    /* 限制单行或两行，避免过长 */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1; 
+    overflow: hidden;
+    line-height: 1.4;
+}
+
+/* 进度条和底部信息 */
+.project-progress-area {
+    margin-top: 15rpx;
+    margin-left: 15rpx;
+}
+.progress-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5rpx;
+}
+.progress-text, .participants-text {
+    font-size: 22rpx;
+    color: #999;
+}
+.progress-text {
+    color: #F7B500;
+}

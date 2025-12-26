@@ -1,0 +1,163 @@
+/* pages/my/index/index.wxss */
+
+/* 页面容器 */
+.my-page-container {
+    padding: 0;
+    min-height: 100vh;
+    background-color: #f7f7f7; /* 浅灰色背景，突出模块 */
+}
+
+.user-profile-card {
+    display: flex;
+    align-items: center;
+    padding: 40rpx 30rpx 60rpx; /* 底部多留一些空间 */
+    background-color: #FF5A5F; /* 主题色背景 */
+    color: white;
+    position: relative;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.user-avatar {
+    width: 120rpx;
+    height: 120rpx;
+    border-radius: 50%;
+    margin-right: 30rpx;
+    border: 4rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.user-info-text {
+    display: flex;
+    flex-direction: column;
+    margin-right: auto; /* 推开右侧统计数据 */
+}
+
+.user-name {
+    font-size: 36rpx;
+    font-weight: bold;
+    margin-bottom: 5rpx;
+}
+
+.user-motto {
+    font-size: 24rpx;
+    opacity: 0.8;
+}
+
+.charity-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 30rpx;
+}
+
+.stats-number {
+    font-size: 48rpx;
+    font-weight: bold;
+}
+
+.stats-label {
+    font-size: 24rpx;
+    opacity: 0.9;
+}
+
+.section-card-nav,
+.section-card-list {
+    background-color: white;
+    margin: 20rpx 30rpx;
+    padding: 30rpx;
+    border-radius: 16rpx;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: #333333;
+    margin-bottom: 30rpx;
+    padding-bottom: 15rpx;
+    border-bottom: 1rpx solid #eeeeee;
+}
+
+.nav-grid {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10rpx 0;
+}
+
+.nav-icon {
+    width: 64rpx;
+    height: 64rpx;
+    margin-bottom: 10rpx;
+}
+
+.nav-text {
+    font-size: 26rpx;
+    color: #666666;
+}
+
+.project-progress-item {
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #f0f0f0;
+    
+    display: flex; /* 开启 Flex 布局 */
+    align-items: flex-start; /* 顶部对齐 */
+}
+
+.project-progress-item:last-child {
+    border-bottom: none; 
+}
+
+.project-img {
+    width: 140rpx; /* 图片宽度 */
+    height: 100rpx; /* 图片高度 */
+    border-radius: 8rpx;
+    margin-right: 20rpx;
+    flex-shrink: 0; /* 防止图片被压缩 */
+}
+
+.project-text-content {
+    flex-grow: 1; /* 占据剩余全部宽度 */
+    display: flex;
+    flex-direction: column; /* 确保内部元素垂直堆叠 */
+    min-width: 0; /* 解决项目标题过长时的溢出问题 */
+}
+
+.project-info {
+    display: flex;
+    justify-content: space-between; /* 标题和状态两端对齐 */
+    align-items: center;
+    margin-bottom: 10rpx;
+}
+
+.project-title {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #333333;
+    
+    max-width: 70%; 
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.project-status {
+    font-size: 24rpx;
+    color: #FF5A5F; /* 状态文字颜色 */
+    flex-shrink: 0; /* 不会被挤压 */
+    margin-left: 10rpx;
+}
+
+.progress-bar-wrap {
+    margin-bottom: 5rpx;
+}
+
+.progress-detail {
+    font-size: 22rpx;
+    color: #999999;
+}

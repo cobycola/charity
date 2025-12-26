@@ -1,0 +1,62 @@
+<view class="donate-container">
+
+<view class="project-info-card">
+    <text class="project-title">为以下项目捐赠爱心：</text>
+    <text class="project-name">{{projectName}}</text>
+    <view class="project-goal">
+        <text>目标：{{targetAmount}} 元</text>
+        <text>已筹：{{raisedAmount}} 元</text>
+    </view>
+</view>
+
+<view class="section-panel">
+    <text class="section-header">选择捐赠金额 (元)</text>
+    <view class="amount-grid">
+        <view 
+            wx:for="{{presetAmounts}}" 
+            wx:key="amount" 
+            class="amount-btn {{selectedAmount == item ? 'selected' : ''}}"
+            data-amount="{{item}}"
+            bindtap="selectAmount"
+        >
+            ¥ {{item}}
+        </view>
+    </view>
+    
+    <view class="custom-input-area">
+        <text>自定义金额 (¥)</text>
+        <input 
+            class="custom-input" 
+            type="digit" 
+            placeholder="输入任意金额 (最低1元)" 
+            placeholder-class="input-placeholder"
+            value="{{customAmount}}"
+            bindinput="inputCustomAmount"
+            bindfocus="focusCustomAmount"
+        />
+    </view>
+</view>
+
+<view class="section-panel">
+    <text class="section-header">额外选项</text>
+    <view class="option-item">
+        <text>公开昵称和头像</text>
+        <switch checked="{{isPublic}}" bindchange="togglePublic" color="#FF5A5F"/>
+    </view>
+    <view class="option-item">
+        <text>匿名捐赠</text>
+        <switch checked="{{isAnonymous}}" bindchange="toggleAnonymous" color="#FF5A5F"/>
+    </view>
+</view>
+
+<view class="fixed-footer">
+    <view class="total-amount">
+        <text class="label">实付金额：</text>
+        <text class="value">¥ {{finalAmount}}</text>
+    </view>
+    <button class="pay-btn" bindtap="startPayment" disabled="{{finalAmount <= 0}}">
+        立即捐赠并支付
+    </button>
+</view>
+
+</view>

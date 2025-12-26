@@ -1,0 +1,113 @@
+    <view class="home-container">
+        <view class="user-profile-area">
+        <view class="profile-info">
+            <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+            
+            <view class="text-group">
+                <text class="user-name">{{userInfo.name}}</text>
+                
+                <view class="stat-badge">
+                    <text class="stat-count">{{userInfo.goodDeedsCount}}</text>
+                    <text class="stat-label">累计做好事</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="shortcut-nav-area">
+        <view class="nav-item" bindtap="goToDonatePage">
+            <image class="nav-icon" src="/images/icon/donate.png"></image>
+            <text class="nav-text">爱心捐赠</text>
+        </view>
+        <view class="nav-item" bindtap="goToVolunteerPage">
+            <image class="nav-icon" src="/images/icon/volunteer.png"></image>
+            <text class="nav-text">志愿报名</text>
+        </view>
+        <view class="nav-item" bindtap="goToMyRecords">
+            <image class="nav-icon" src="/images/icon/foot.png"></image>
+            <text class="nav-text">我的足迹</text>
+        </view>
+        <view class="nav-item" bindtap="goToTransparency">
+            <image class="nav-icon" src="/images/icon/transparent.png"></image>
+            <text class="nav-text">透明公示</text>
+        </view>
+    </view>
+
+    <view class="section-title"></view>
+    <swiper 
+    class="featured-swiper-container"
+    indicator-dots="true"          
+    indicator-color="#E0E0E0"
+    indicator-active-color="#FF5A5F"
+    autoplay="true"                
+    interval="5000"                
+    circular="true"                
+    style="height: 500rpx;"         >
+    <swiper-item 
+        wx:for="{{featuredProject}}" wx:key="id" >
+        <view 
+            class="project-card-full-width swiper-card-item" 
+            bindtap="goToProjectDetail" 
+            data-id="{{item.id}}">
+            <image 
+                class="card-img" 
+                src="{{item.imageUrl}}" 
+                mode="aspectFill"
+            ></image>
+
+            <view class="card-content">
+                <text class="card-title">{{item.title}}</text>
+                <text class="card-desc">{{item.description}}</text>
+                
+                <view class="progress-area">
+                    <progress 
+                        percent="{{item.progress}}" 
+                        stroke-width="8" 
+                        active 
+                        color="#F7B500" 
+                        backgroundColor="#EAEAEA" 
+                        border-radius="4" 
+                    />
+                    <view class="data-row">
+                        <text class="raised-info">
+                            已筹集 {{item.raised}} 元 · {{item.participants}} 人参与
+                        </text>
+                        <text class="progress-text">已达成 {{item.progress}}%</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </swiper-item>
+    </swiper>
+
+    <view class="section-title">更多爱心选择</view>
+    <view class="project-grid-area">
+    
+    <block wx:for="{{gridProjects}}" wx:key="id">
+        <view 
+            class="project-card-two-col" 
+            bindtap="goToProjectDetail" 
+            data-id="{{item.id}}"
+        >
+            <image 
+                class="grid-card-img" 
+                src="{{item.imageUrl}}" 
+                mode="aspectFill"
+            ></image>
+            
+            <view class="grid-content">
+                <text class="grid-card-title">{{item.title}}</text>
+                
+                <view class="grid-progress-area">
+                    <progress 
+                        percent="{{item.progress}}" 
+                        stroke-width="4" 
+                        active 
+                        color="{{item.progress > 70 ? '#2782D7' : '#4CAF50'}}" />
+                    <text class="grid-progress-text">{{item.progress}}%</text>
+                </view>
+            </view>
+        </view>
+    </block>
+    </view>
+</view>

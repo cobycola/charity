@@ -1,0 +1,61 @@
+<view class="project-page-container">
+    <view class="search-area">
+    <view class="search-input-box"> 
+        <image class="search-icon" src="/images/icon/search.png"></image>
+        
+        <input
+            class="search-input" 
+            placeholder="搜索公益项目名称或关键词"
+            value="{{searchText}}"         bindinput="onSearchInput"      confirm-type="search"          placeholder-class="search-placeholder"
+        />
+
+        <image 
+             wx:if="{{searchText.length > 0}}" 
+             class="clear-icon" 
+             src="/images/icon/clear.png" 
+             bindtap="clearSearch"
+             style="width: 36rpx; height: 36rpx; margin-left: 10rpx;"
+        />
+    </view>
+</view>
+
+<scroll-view class="category-scroll-view" scroll-x="true" enable-flex="true">
+    <view 
+        wx:for="{{categories}}" 
+        wx:key="id" 
+        class="category-item {{activeCategory == item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="changeCategory"
+    >
+        {{item.name}}
+    </view>
+</scroll-view>
+<view class="projects-list-area">
+    <view 
+        wx:for="{{projectList}}" 
+        wx:key="id" 
+        class="projects-row-card"
+        bindtap="goToProjectDetail"
+        data-id="{{item.id}}" >
+        
+        <view class="project-image-wrap">
+            <image class="project-img" src="{{item.imageUrl}}" mode="aspectFill"></image>
+        </view>
+        
+        <view class="project-info-content">
+            
+            <text class="project-title">{{item.title}}</text>
+            
+            <text class="project-desc">{{item.description}}</text>
+            
+            <view class="project-progress-area">
+                <progress percent="{{item.progress}}" stroke-width="6" active color="#F7B500" />
+                <view class="progress-footer">
+                    <text class="progress-text">{{item.progress}}% 已完成</text>
+                    <text class="participants-text">{{item.participants}} 人已参与</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+</view>
